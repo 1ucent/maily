@@ -224,14 +224,10 @@
             <div class="add-module">
               <h3>Add a module</h3>
               <div class="module-palette" id="module-palette"></div>
-            </div>
-
-            <div class="compliance-cta">
-              <div>
-                <h3>Compliance footer</h3>
-                <p>Anti-spam laws (CAN-SPAM, GDPR, CASL) expect an unsubscribe link and a physical address. Insert the placeholders, then fill them in with your sending platform.</p>
-              </div>
-              <button class="btn btn-ghost" type="button" id="btn-insert-compliance">Insert footer</button>
+              <p class="module-footnote">
+                <button type="button" class="linkish" id="btn-insert-compliance">Add unsubscribe &amp; address placeholders</button>
+                <span>if your sending platform needs them.</span>
+              </p>
             </div>
           </section>
         </div>
@@ -264,8 +260,7 @@
               <button class="btn btn-ghost" type="button" id="btn-download">Download .html</button>
             </div>
             <p class="export-note">
-              <strong>Before you send:</strong> follow anti-spam law (e.g. CAN-SPAM), keep a real unsubscribe
-              link and postal address, and never use Maily for phishing or unsolicited bulk email.
+              Follow anti-spam law (e.g. CAN-SPAM), and never send phishing or unsolicited bulk email.
             </p>
           </div>
         </aside>
@@ -289,7 +284,7 @@
     <form method="dialog" class="dialog-form">
       <header class="dialog-head">
         <h2 id="dlg-templates-title">Create a baseplate</h2>
-        <p>Pick a starting point. Every template already includes the compliance footer placeholders.</p>
+        <p>Pick a starting point — everything stays editable.</p>
       </header>
       <div class="template-list" id="template-list"></div>
       <footer class="dialog-foot">

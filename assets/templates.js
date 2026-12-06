@@ -1,8 +1,8 @@
 /*!
  * Maily — templates.js
- * Built-in baseplates. Every one of them ships with the CAN-SPAM style
- * footer placeholders {{Unsubscribe_Link}} and {{Physical_Address}} so a
- * user cannot forget them when exporting to their own sender.
+ * Built-in starting points. Templates never insert a legal footer for you:
+ * that stays optional. `complianceSpec()` / `complianceText` power the small,
+ * opt-in "add unsubscribe & address placeholders" action in the editor.
  */
 (function (global) {
   'use strict';
@@ -13,6 +13,7 @@
     'You are receiving this email because you subscribed.\n' +
     '{{Unsubscribe_Link}} · {{Physical_Address}}';
 
+  /** Optional footer preset — only used when the user asks for it. */
   function compliance(extra) {
     var props = {
       type: 'text',
@@ -32,10 +33,10 @@
     {
       id: 'blank',
       name: 'Blank baseplate',
-      tagline: 'Nothing but a compliant footer. Build it your way.',
+      tagline: 'An empty canvas. Build it your way.',
       theme: 'paper',
       preheader: '',
-      blocks: [compliance()]
+      blocks: []
     },
     {
       id: 'announcement',
@@ -49,8 +50,7 @@
         { type: 'spacer', height: 18 },
         { type: 'text', text: 'Hi there,\n\nWe shipped something new and we think you will like it. Two sentences of context, one clear next step.', size: 15, align: 'left' },
         { type: 'divider', style: 'solid', thickness: 1, widthPct: 100, align: 'left' },
-        { type: 'text', text: 'Read the full update →', size: 15, align: 'left', rich: false },
-        compliance()
+        { type: 'text', text: 'Read the full update →', size: 15, align: 'left', rich: false }
       ]
     },
     {
@@ -69,8 +69,7 @@
         { type: 'title', text: 'Three things worth your time', align: 'left' },
         { type: 'text', text: '1. A tool that removes one meeting a week.\n2. A short essay on focus.\n3. A template we keep reusing.', size: 15, align: 'left' },
         { type: 'divider', style: 'solid', thickness: 1, widthPct: 100, align: 'center' },
-        { type: 'text', text: 'Thanks for reading — reply to this email and tell us what to cover next.', size: 15, align: 'left' },
-        compliance()
+        { type: 'text', text: 'Thanks for reading — reply to this email and tell us what to cover next.', size: 15, align: 'left' }
       ]
     },
     {
@@ -86,8 +85,7 @@
         { type: 'spacer', height: 18 },
         { type: 'text', text: 'Drag modules around, pick your colours, export clean HTML that works in every inbox.', size: 16, align: 'center' },
         { type: 'divider', style: 'dotted', thickness: 2, widthPct: 60, align: 'center' },
-        { type: 'text', text: 'Available today for everyone on your team.', size: 14, align: 'center', muted: true },
-        compliance()
+        { type: 'text', text: 'Available today for everyone on your team.', size: 14, align: 'center', muted: true }
       ]
     },
     {
@@ -102,8 +100,7 @@
         { type: 'divider', style: 'solid', thickness: 3, widthPct: 25, align: 'left' },
         { type: 'text', text: 'An evening of short talks about building calm software, followed by food and a very informal demo corner.', size: 15, align: 'left' },
         { type: 'spacer', height: 14 },
-        { type: 'text', text: 'Doors 18:00 · Talks 18:30 · Dinner 20:00', size: 14, align: 'left', muted: true },
-        compliance()
+        { type: 'text', text: 'Doors 18:00 · Talks 18:30 · Dinner 20:00', size: 14, align: 'left', muted: true }
       ]
     }
   ];

@@ -42,11 +42,12 @@ export all follow.
 - **More settings → Brand logo** — upload a PNG/JPG/GIF/WebP (kept local as a data
   URL) or paste a hosted link. Choose top or bottom placement, left/center/right
   alignment, logo size, and **slide the logo right** with a slider.
-- **Compliance footer** button that inserts the standard
-  `{{Unsubscribe_Link}}` and `{{Physical_Address}}` placeholders.
-- **Copy HTML / Download .html** with an anti-spam reminder next to the buttons.
+- **Optional compliance footer** — a quiet “Add unsubscribe & address placeholders”
+  action in the module panel inserts the standard `{{Unsubscribe_Link}}` and
+  `{{Physical_Address}}` block. Nothing is added unless you ask for it.
+- **Copy HTML / Download .html** with a one-line anti-spam note under the buttons.
 - **Built-in templates** — Blank, Announcement, Newsletter, Product launch, Event
-  invite. Every template ships with the compliance footer placeholders.
+  invite. Plain starting points; no legal footer is pre-inserted.
 - Keyboard support: arrow keys on the spacing control, `Ctrl/Cmd+S` to save,
   `Esc` to close the mobile preview overlay.
 
@@ -69,10 +70,10 @@ export all follow.
    - Input caps: 60 chars for names, 160 for titles, 220 for subtitles, 4 000 for body
      text, 2 048 for URLs, 24 for ornaments, 140 for preheaders.
 2. **Anti-phishing & compliance helpers**
-   - All built-in templates include `{{Unsubscribe_Link}}` and `{{Physical_Address}}`.
-   - A reminder next to the export buttons explains CAN-SPAM style obligations and
-     forbids phishing / unsolicited bulk email; copy and download also warn when the
-     placeholders are missing.
+   - Nothing is forced: templates ship without a legal footer, and the placeholder
+     block is opt-in from the module panel.
+   - A single quiet line under the export buttons reminds users to follow anti-spam
+     law (CAN-SPAM) and never send phishing or unsolicited bulk email.
 3. **Legal pages** — [`/terms`](terms/index.html) and [`/privacy`](privacy/index.html),
    linked from the footer of every page.
 
@@ -103,8 +104,8 @@ node tools/selftest.mjs .
 ```
 
 17 assertions covering escaping, script/handler stripping, URL allowlisting,
-data-URL policy, length caps, hostile-storage normalisation, export safety, template
-compliance placeholders, theme/colour propagation, logo placement and spacing.
+data-URL policy, length caps, hostile-storage normalisation, export safety, the
+opt-in compliance footer, theme/colour propagation, logo placement and spacing.
 
 ## Regenerate the icons
 
@@ -129,7 +130,7 @@ index.html                  app shell: Home + Create, preview sidebar, dialogs
 assets/core.js              limits, colour/date helpers, themes, font stacks
 assets/sanitize.js          escaping, length caps, URL/HTML sanitizers
 assets/modules.js           the six modules: defaults, validation, email HTML
-assets/templates.js         built-in baseplates with compliance placeholders
+assets/templates.js         built-in baseplates (no pre-inserted footer)
 assets/store.js             localStorage library, normalisation, preferences
 assets/email.js             email document builder (one source for preview + export)
 assets/preview.js           sandboxed iframe controller + preview CSP

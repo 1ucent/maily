@@ -308,7 +308,6 @@
         templateThumb(tpl) +
         '<span class="template-name">' + S.escapeHtml(tpl.name) + '</span>' +
         '<span class="template-tagline">' + S.escapeHtml(tpl.tagline) + '</span>' +
-        '<span class="template-flag">Compliance footer included</span>' +
         '</button>';
     }).join('');
     if (el['dlg-templates'] && typeof el['dlg-templates'].showModal === 'function') {
@@ -1012,12 +1011,7 @@
 
   function insertComplianceFooter() {
     if (!state.bp) return;
-    var block = modules.create('text', {
-      text: Maily.templates.complianceText,
-      size: 12,
-      muted: true,
-      align: 'center'
-    });
+    var block = modules.create('text', Maily.templates.complianceSpec({ size: 12, muted: true, align: 'center' }));
     if (!block) return;
     state.bp.blocks.push(block);
     state.open[block.id] = true;
@@ -1026,7 +1020,7 @@
     scheduleSave();
     var card = blockCardEl(block.id);
     if (card && card.scrollIntoView) card.scrollIntoView({ block: 'center', behavior: 'smooth' });
-    toast('Compliance footer added — fill the placeholders in your sender.');
+    toast('Placeholders added.');
   }
 
   function syncPreview(immediate) {
@@ -1047,13 +1041,6 @@
   /* ----------------------------------------------------------------- export */
   function exportHtml() {
     return Maily.email.buildForExport(state.bp);
-  }
-
-  function missingPlaceholders(html) {
-    var missing = [];
-    if (!/\{\{\s*unsubscribe_link\s*\}\}/i.test(html)) missing.push('{{Unsubscribe_Link}}');
-    if (!/\{\{\s*physical_address\s*\}\}/i.test(html)) missing.push('{{Physical_Address}}');
-    return missing;
   }
 
   function copyToClipboard(text) {
@@ -1086,14 +1073,8 @@
 
   function handleCopy() {
     if (!state.bp) return;
-    var html = exportHtml();
-    copyToClipboard(html).then(function () {
-      var missing = missingPlaceholders(html);
-      if (missing.length) {
-        toast('Copied — note: no ' + missing.join(' or ') + ' placeholder in this email.');
-      } else {
-        toast('Copied clean, sanitised HTML.');
-      }
+    copyToClipboard(exportHtml()).then(function () {
+      toast('Copied clean, sanitised HTML.');
     }).catch(function () {
       toast('Copy failed — use “Download .html” instead.');
     });
@@ -1111,10 +1092,7 @@
     link.click();
     document.body.removeChild(link);
     setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
-    var missing = missingPlaceholders(html);
-    toast(missing.length
-      ? 'Downloaded — remember to add ' + missing.join(' and ') + '.'
-      : 'Downloaded ' + link.download);
+    toast('Downloaded ' + link.download);
   }
 
   /* ------------------------------------------------------------------- logo */

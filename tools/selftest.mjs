@@ -128,16 +128,22 @@ check('exports never contain scripts, handlers or javascript: URLs', () => {
   assert.ok(!/<iframe|<object|<embed/i.test(html), 'no embedded frames/objects');
 });
 
-check('every built-in template ships the compliance placeholders', () => {
+check('compliance footer is optional, never forced into templates', () => {
   M.templates.list().forEach((tpl) => {
     const html = M.email.buildForExport(M.store.fromTemplate(tpl.id));
-    assert.ok(html.includes('{{Unsubscribe_Link}}'), tpl.id + ': unsubscribe placeholder');
-    assert.ok(html.includes('{{Physical_Address}}'), tpl.id + ': address placeholder');
+    assert.ok(!html.includes('{{Unsubscribe_Link}}'), tpl.id + ': no forced unsubscribe placeholder');
+    assert.ok(!html.includes('{{Physical_Address}}'), tpl.id + ': no forced address placeholder');
   });
+  const bp = M.store.fromTemplate('blank');
+  bp.blocks = [M.modules.create('text', M.templates.complianceSpec())];
+  const html = M.email.buildForExport(bp);
+  assert.ok(html.includes('{{Unsubscribe_Link}}'), 'opt-in unsubscribe placeholder');
+  assert.ok(html.includes('{{Physical_Address}}'), 'opt-in address placeholder');
 });
 
 check('theme + colour settings reach the exported document', () => {
   const bp = M.store.fromTemplate('blank');
+  bp.blocks = [M.modules.create('title', { text: 'Theme test' })];
   bp.settings.bg = '#0b1220';
   bp.settings.text = '#e7edff';
   bp.settings.accent = '#8b9dff';
@@ -151,6 +157,10 @@ check('theme + colour settings reach the exported document', () => {
 
 check('logo position, alignment and slide-right offset render', () => {
   const bp = M.store.fromTemplate('blank');
+  bp.blocks = [
+    M.modules.create('title', { text: 'Hello' }),
+    M.modules.create('text', M.templates.complianceSpec())
+  ];
   bp.settings.logo = {
     src: 'https://example.com/logo.png', size: 96, position: 'bottom', align: 'right', offset: 100
   };
