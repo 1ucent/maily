@@ -1,5 +1,5 @@
 /*
- * Maily — tools/selftest.mjs
+ * Ciao — tools/selftest.mjs
  * Zero-dependency checks for the security guardrails and the email builder.
  * Run with: node tools/selftest.mjs
  */
@@ -15,7 +15,7 @@ const read = (name) => fs.readFileSync(path.join(root, 'assets', name), 'utf8');
   new Function(read(file))();
 });
 
-const M = globalThis.Maily;
+const M = globalThis.Ciao;
 const S = M.sanitize;
 
 let passed = 0;
@@ -25,7 +25,7 @@ function check(label, fn) {
   console.log('  ok  ' + label);
 }
 
-console.log('Maily self-test');
+console.log('Ciao self-test');
 
 check('escapes plain text', () => {
   assert.equal(S.plain('<b>hi</b>'), '&lt;b&gt;hi&lt;/b&gt;');

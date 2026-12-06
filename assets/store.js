@@ -1,24 +1,30 @@
 /*!
- * Maily — store.js
- * Everything Maily keeps lives in this browser (localStorage). There is no
+ * Ciao — store.js
+ * Everything Ciao keeps lives in this browser (localStorage). There is no
  * account, no sync and no server. Data read back from storage is treated as
  * untrusted and normalised through the same validators as live input.
  */
 (function (global) {
   'use strict';
 
-  var Maily = (global.Maily = global.Maily || {});
-  var util = Maily.util;
-  var S = Maily.sanitize;
+  var Ciao = (global.Ciao = global.Ciao || {});
+  var util = Ciao.util;
+  var S = Ciao.sanitize;
 
   var KEYS = {
+    library: 'ciao.v1.library',
+    prefs: 'ciao.v1.prefs'
+  };
+
+  /* Keys used before the Ciao rebrand; migrated once on load. */
+  var LEGACY_KEYS = {
     library: 'maily.v1.library',
     prefs: 'maily.v1.prefs'
   };
 
   var storage = (function () {
     try {
-      var probe = '__maily_probe__';
+      var probe = '__ciao_probe__';
       global.localStorage.setItem(probe, '1');
       global.localStorage.removeItem(probe);
       return global.localStorage;
@@ -28,6 +34,26 @@
   })();
 
   var memory = {};
+
+  /**
+   * One-time move from the pre-rebrand keys so baseplates created as “Maily”
+   * survive the rename. New keys win; the old ones are cleaned up.
+   */
+  function migrateLegacyKeys() {
+    if (!storage) return;
+    Object.keys(LEGACY_KEYS).forEach(function (name) {
+      try {
+        var legacy = storage.getItem(LEGACY_KEYS[name]);
+        if (legacy == null) return;
+        if (storage.getItem(KEYS[name]) == null) storage.setItem(KEYS[name], legacy);
+        storage.removeItem(LEGACY_KEYS[name]);
+      } catch (err) {
+        /* ignore: a failed migration must never block the editor */
+      }
+    });
+  }
+
+  migrateLegacyKeys();
 
   function readRaw(key) {
     try {
@@ -110,7 +136,7 @@
       accent: util.color(src.accent, base.accent),
       font: util.fonts[src.font] ? src.font : base.font,
       width: util.toInt(src.width, base.width, 480, 680),
-      preheader: S.text(src.preheader, Maily.limits.preheader),
+      preheader: S.text(src.preheader, Ciao.limits.preheader),
       logo: normalizeLogo(src.logo)
     };
   }
@@ -118,7 +144,7 @@
   function normalizeBlocks(input) {
     if (!Array.isArray(input)) return [];
     return input.map(function (block) {
-      return Maily.modules.sanitizeBlock(block);
+      return Ciao.modules.sanitizeBlock(block);
     }).filter(Boolean);
   }
 
@@ -130,7 +156,7 @@
     if (themeId !== 'custom' && !util.themeById(themeId)) themeId = 'paper';
     return {
       id: typeof src.id === 'string' && /^[a-zA-Z0-9_-]{4,64}$/.test(src.id) ? src.id : util.uid('bp'),
-      name: (S.text(src.name, Maily.limits.name) || '').trim() || 'Untitled baseplate',
+      name: (S.text(src.name, Ciao.limits.name) || '').trim() || 'Untitled baseplate',
       theme: themeId,
       createdAt: util.toInt(src.createdAt, now, 0, 9007199254740991),
       updatedAt: util.toInt(src.updatedAt, now, 0, 9007199254740991),
@@ -183,20 +209,20 @@
     if (!original) return null;
     var copy = normalize(original);
     copy.id = util.uid('bp');
-    copy.name = (original.name + ' copy').slice(0, Maily.limits.name);
+    copy.name = (original.name + ' copy').slice(0, Ciao.limits.name);
     copy.createdAt = Date.now();
     copy.blocks = original.blocks.map(function (block) {
       var clone = {};
       Object.keys(block).forEach(function (key) { clone[key] = block[key]; });
       clone.id = util.uid('blk');
-      return Maily.modules.sanitizeBlock(clone);
+      return Ciao.modules.sanitizeBlock(clone);
     });
     return save(copy);
   }
 
   /** Creates a brand new baseplate from a built-in template (not persisted). */
   function fromTemplate(templateId, overrides) {
-    var built = Maily.templates.build(templateId);
+    var built = Ciao.templates.build(templateId);
     var tpl = built.template;
     var theme = util.themeById(tpl.theme) || util.themeById('paper');
     var extra = overrides || {};
@@ -238,7 +264,7 @@
     return prefs;
   }
 
-  Maily.store = {
+  Ciao.store = {
     keys: KEYS,
     normalize: normalize,
     defaultSettings: defaultSettings,

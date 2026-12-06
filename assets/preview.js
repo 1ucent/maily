@@ -1,5 +1,5 @@
 /*!
- * Maily — preview.js
+ * Ciao — preview.js
  * Renders the email inside a sandboxed iframe. The iframe is created with
  * sandbox="allow-same-origin" (no allow-scripts, no allow-forms, no
  * allow-popups, no allow-top-navigation) and the preview document also
@@ -8,7 +8,7 @@
 (function (global) {
   'use strict';
 
-  var Maily = (global.Maily = global.Maily || {});
+  var Ciao = (global.Ciao = global.Ciao || {});
 
   var CSP =
     '<meta http-equiv="Content-Security-Policy" content="' +
@@ -70,7 +70,7 @@
   function render(baseplate, options) {
     var opts = options || {};
     if (!frame) return lastHtml;
-    var html = Maily.email.build(baseplate, { preview: true });
+    var html = Ciao.email.build(baseplate, { preview: true });
     if (!opts.immediate) {
       if (timer) clearTimeout(timer);
       var pendingHtml = html;
@@ -101,7 +101,7 @@
     return lastHtml;
   }
 
-  Maily.preview = {
+  Ciao.preview = {
     mount: mount,
     render: render,
     setDevice: setDevice,

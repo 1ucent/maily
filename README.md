@@ -1,6 +1,6 @@
-# Maily
+# Ciao by Novaris
 
-**Maily is a modular email builder that runs entirely in your browser.**
+**Ciao by Novaris is a modular email builder that runs entirely in your browser.**
 Stack six kinds of module, slide them into place, restyle them, and export clean,
 sanitised email HTML. No account, no build step, no server, no AI, no tracking.
 
@@ -82,9 +82,10 @@ export all follow.
 - Zero personal data collected. No analytics, no tracking cookies, no accounts,
   no server-side processing, no AI.
 - Baseplates, preferences and uploaded logos live in this browser's `localStorage`
-  under the `maily.v1.*` keys. Nothing is uploaded.
-- Clearing site data removes everything; Maily cannot restore it.
-- If storage is unavailable (private mode), Maily falls back to in-memory storage for
+  under the `ciao.v1.*` keys. Nothing is uploaded. Baseplates saved before the
+  rebrand (under the old `maily.v1.*` keys) are migrated automatically on load.
+- Clearing site data removes everything; Ciao cannot restore it.
+- If storage is unavailable (private mode), Ciao falls back to in-memory storage for
   the session and says so under the baseplate name.
 
 ## Run it locally
@@ -120,7 +121,7 @@ Writes `icon-192.png`, `icon-512.png`, `apple-touch-icon.png` (180×180) and
 ## iOS / PWA
 
 `manifest.webmanifest` plus `apple-touch-icon` and the `apple-mobile-web-app-*` meta
-tags make Maily installable to the home screen. All icons are full-bleed squares so
+tags make Ciao installable to the home screen. All icons are full-bleed squares so
 iOS/Android masking looks right. No service worker is registered.
 
 ## File map
@@ -159,7 +160,7 @@ The preview's own CSP is injected at runtime by `assets/preview.js`; it is stric
 
 ## Status
 
-Live at **<https://maily.novaris.icu>** — GitHub Pages (branch `main`, root), with the custom
-domain in `CNAME`, Cloudflare DNS `maily` → `1ucent.github.io` (DNS-only), and HTTPS enforced.
+Live at **<https://ciao.novaris.icu>** — GitHub Pages (branch `main`, root), with the custom
+domain in `CNAME`, Cloudflare DNS `ciao` → `1ucent.github.io` (DNS-only), and HTTPS enforced.
 
-The default Pages URL `https://1ucent.github.io/maily/` redirects to the custom domain.
+The default Pages URL `https://1ucent.github.io/ciao/` redirects to the custom domain.

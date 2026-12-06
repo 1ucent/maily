@@ -1,5 +1,5 @@
 /*!
- * Maily — sanitize.js
+ * Ciao — sanitize.js
  * All user supplied content passes through this file before it is placed
  * inside the preview iframe or the exported email document.
  *
@@ -10,9 +10,9 @@
 (function (global) {
   'use strict';
 
-  var Maily = (global.Maily = global.Maily || {});
-  var util = Maily.util;
-  var limits = Maily.limits;
+  var Ciao = (global.Ciao = global.Ciao || {});
+  var util = Ciao.util;
+  var limits = Ciao.limits;
 
   /* Tags that are always removed together with their content. */
   var DANGEROUS_TAGS = [
@@ -224,7 +224,7 @@
     return tpl.innerHTML;
   }
 
-  Maily.sanitize = {
+  Ciao.sanitize = {
     escapeHtml: escapeHtml,
     stripDangerous: stripDangerous,
     stripControl: stripControl,

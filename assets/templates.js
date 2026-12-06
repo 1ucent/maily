@@ -1,5 +1,5 @@
 /*!
- * Maily — templates.js
+ * Ciao — templates.js
  * Built-in starting points. Templates never insert a legal footer for you:
  * that stays optional. `complianceSpec()` / `complianceText` power the small,
  * opt-in "add unsubscribe & address placeholders" action in the editor.
@@ -7,7 +7,7 @@
 (function (global) {
   'use strict';
 
-  var Maily = (global.Maily = global.Maily || {});
+  var Ciao = (global.Ciao = global.Ciao || {});
 
   var COMPLIANCE_TEXT =
     'You are receiving this email because you subscribed.\n' +
@@ -79,7 +79,7 @@
       theme: 'midnight',
       preheader: 'It is here.',
       blocks: [
-        { type: 'title', text: 'Meet the new Maily', align: 'center' },
+        { type: 'title', text: 'Meet the new Ciao', align: 'center' },
         { type: 'subtitle', text: 'Modular email, built in minutes.', align: 'center' },
         { type: 'image', src: '', alt: 'Product screenshot', widthPct: 100, radius: 14, align: 'center' },
         { type: 'spacer', height: 18 },
@@ -116,12 +116,12 @@
   function build(id) {
     var tpl = find(id) || templates[0];
     var blocks = tpl.blocks.map(function (spec) {
-      return Maily.modules.create(spec.type, spec);
+      return Ciao.modules.create(spec.type, spec);
     }).filter(Boolean);
     return { template: tpl, blocks: blocks };
   }
 
-  Maily.templates = {
+  Ciao.templates = {
     list: function () { return templates.slice(); },
     find: find,
     build: build,

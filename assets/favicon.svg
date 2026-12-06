@@ -1,12 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Maily">
-  <title>Maily</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Ciao">
+  <title>Ciao</title>
   <defs>
-    <linearGradient id="maily-bg" x1="6" y1="2" x2="58" y2="62" gradientUnits="userSpaceOnUse">
+    <linearGradient id="ciao-bg" x1="6" y1="2" x2="58" y2="62" gradientUnits="userSpaceOnUse">
       <stop offset="0" stop-color="#6366f1"/>
       <stop offset="1" stop-color="#8b5cf6"/>
     </linearGradient>
   </defs>
-  <rect width="64" height="64" rx="16" fill="url(#maily-bg)"/>
+  <rect width="64" height="64" rx="16" fill="url(#ciao-bg)"/>
   <g fill="none" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
     <rect x="14.5" y="19.5" width="35" height="25" rx="5.5"/>
     <path d="M16.6 23.4 32 34.4l15.4-11"/>

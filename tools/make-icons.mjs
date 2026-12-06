@@ -1,5 +1,5 @@
 /*
- * Maily — tools/make-icons.mjs
+ * Ciao — tools/make-icons.mjs
  * Renders the PWA / iOS app icons (full-bleed gradient square + envelope mark)
  * with a tiny signed-distance renderer and a zero-dependency PNG encoder.
  *

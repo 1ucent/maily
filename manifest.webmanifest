@@ -1,7 +1,7 @@
 {
-  "name": "Maily — modular email builder",
-  "short_name": "Maily",
-  "description": "Build email templates from stackable modules, restyle them, and export clean HTML. Everything runs in your browser.",
+  "name": "Ciao by Novaris — modular email builder",
+  "short_name": "Ciao",
+  "description": "Ciao by Novaris builds email templates from stackable modules and exports clean HTML. Everything runs in your browser.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

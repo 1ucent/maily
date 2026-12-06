@@ -1,12 +1,12 @@
 /*!
- * Maily — core.js
+ * Ciao — core.js
  * Shared primitives: limits, safe numeric helpers, themes, font stacks.
  * No DOM access, no storage access: this file must stay environment agnostic.
  */
 (function (global) {
   'use strict';
 
-  var Maily = (global.Maily = global.Maily || {});
+  var Ciao = (global.Ciao = global.Ciao || {});
 
   /* ------------------------------------------------------------------ *
    * Input caps. Every user supplied string is clamped to one of these
@@ -167,9 +167,9 @@
     return (FONTS[key] || FONTS.system).stack;
   }
 
-  Maily.limits = limits;
-  Maily.themes = themes;
-  Maily.util = {
+  Ciao.limits = limits;
+  Ciao.themes = themes;
+  Ciao.util = {
     clamp: clamp,
     toInt: toInt,
     oneOf: oneOf,

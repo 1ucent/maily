@@ -1,16 +1,16 @@
 /*!
- * Maily — app.js
+ * Ciao — app.js
  * UI glue: tabs, library, editor, drag reorder, drag-to-align spacing,
  * logo settings, themes, preview wiring and export.
  */
 (function (global) {
   'use strict';
 
-  var Maily = global.Maily;
-  var util = Maily.util;
-  var S = Maily.sanitize;
-  var store = Maily.store;
-  var modules = Maily.modules;
+  var Ciao = global.Ciao;
+  var util = Ciao.util;
+  var S = Ciao.sanitize;
+  var store = Ciao.store;
+  var modules = Ciao.modules;
 
   function $(id) { return document.getElementById(id); }
   function on(el, type, handler, options) {
@@ -222,7 +222,7 @@
       value: bp.name
     }).then(function (name) {
       if (name == null || !String(name).trim()) return;
-      bp.name = S.text(name, Maily.limits.name).trim();
+      bp.name = S.text(name, Ciao.limits.name).trim();
       store.save(bp);
       renderHome();
       if (state.bp && state.bp.id === bp.id) {
@@ -302,7 +302,7 @@
   }
 
   function openTemplatePicker() {
-    var list = Maily.templates.list();
+    var list = Ciao.templates.list();
     el['template-list'].innerHTML = list.map(function (tpl) {
       return '<button type="button" class="template-card" data-template="' + S.escapeHtml(tpl.id) + '">' +
         templateThumb(tpl) +
@@ -448,7 +448,7 @@
   }
 
   function buildStaticControls() {
-    el['theme-grid'].innerHTML = Maily.themes.map(function (theme) {
+    el['theme-grid'].innerHTML = Ciao.themes.map(function (theme) {
       return '<button type="button" class="theme-option" role="radio" aria-checked="false" data-theme="' +
         S.escapeHtml(theme.id) + '">' +
         '<span class="theme-swatch" style="background:' + theme.bg + ';color:' + theme.text + ';">' +
@@ -470,8 +470,8 @@
     }).join('');
 
     el['preview-canvas'].setAttribute('data-device', state.prefs.device);
-    Maily.preview.mount(el['preview-frame']);
-    Maily.preview.setDevice(state.prefs.device);
+    Ciao.preview.mount(el['preview-frame']);
+    Ciao.preview.setDevice(state.prefs.device);
     setPreviewOpen(state.previewOpen !== false, { silent: true });
   }
 
@@ -568,7 +568,7 @@
   function maxOf(field) {
     if (typeof field.max === 'function') return field.max();
     if (typeof field.max === 'number') return field.max;
-    return Maily.limits.text;
+    return Ciao.limits.text;
   }
 
   function fieldId(block, field) {
@@ -1011,7 +1011,7 @@
 
   function insertComplianceFooter() {
     if (!state.bp) return;
-    var block = modules.create('text', Maily.templates.complianceSpec({ size: 12, muted: true, align: 'center' }));
+    var block = modules.create('text', Ciao.templates.complianceSpec({ size: 12, muted: true, align: 'center' }));
     if (!block) return;
     state.bp.blocks.push(block);
     state.open[block.id] = true;
@@ -1025,7 +1025,7 @@
 
   function syncPreview(immediate) {
     if (!state.bp) return;
-    Maily.preview.render(state.bp, { immediate: !!immediate });
+    Ciao.preview.render(state.bp, { immediate: !!immediate });
   }
 
   function setPreviewOpen(open, options) {
@@ -1040,7 +1040,7 @@
 
   /* ----------------------------------------------------------------- export */
   function exportHtml() {
-    return Maily.email.buildForExport(state.bp);
+    return Ciao.email.buildForExport(state.bp);
   }
 
   function copyToClipboard(text) {
@@ -1087,7 +1087,7 @@
     var url = URL.createObjectURL(blob);
     var link = document.createElement('a');
     link.href = url;
-    link.download = Maily.email.slug(state.bp) + '.html';
+    link.download = Ciao.email.slug(state.bp) + '.html';
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -1189,7 +1189,7 @@
   }
 
   function setDevice(device) {
-    var next = Maily.preview.setDevice(device);
+    var next = Ciao.preview.setDevice(device);
     el['preview-canvas'].setAttribute('data-device', next);
     Array.prototype.forEach.call(el['preview-device'].querySelectorAll('[data-device]'), function (button) {
       button.setAttribute('aria-checked', String(button.getAttribute('data-device') === next));
@@ -1272,14 +1272,14 @@
 
     on(el['input-preheader'], 'input', function () {
       if (!state.bp) return;
-      state.bp.settings.preheader = S.text(el['input-preheader'].value, Maily.limits.preheader);
+      state.bp.settings.preheader = S.text(el['input-preheader'].value, Ciao.limits.preheader);
       syncPreview();
       scheduleSave();
     });
 
     on(el['bp-name'], 'input', function () {
       if (!state.bp) return;
-      state.bp.name = S.text(el['bp-name'].value, Maily.limits.name);
+      state.bp.name = S.text(el['bp-name'].value, Ciao.limits.name);
       scheduleSave();
     });
 

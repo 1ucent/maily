@@ -1,6 +1,6 @@
 /*!
- * Maily — modules.js
- * The six Maily modules. Each entry owns three things:
+ * Ciao — modules.js
+ * The six Ciao modules. Each entry owns three things:
  *   1. defaults()  — a fresh block
  *   2. sanitize()  — validation/clamping of stored or pasted data
  *   3. render()    — the email-safe HTML for that block
@@ -10,9 +10,9 @@
 (function (global) {
   'use strict';
 
-  var Maily = (global.Maily = global.Maily || {});
-  var util = Maily.util;
-  var S = Maily.sanitize;
+  var Ciao = (global.Ciao = global.Ciao || {});
+  var util = Ciao.util;
+  var S = Ciao.sanitize;
 
   var ALIGNMENTS = ['left', 'center', 'right'];
 
@@ -39,7 +39,7 @@
 
   function td(html, align, padding, extra) {
     return (
-      '<tr><td align="' + align + '" class="mly-pad" style="padding:' + padding +
+      '<tr><td align="' + align + '" class="ciao-pad" style="padding:' + padding +
       ';text-align:' + align + ';' + (extra || '') + '">' + html + '</td></tr>'
     );
   }
@@ -71,7 +71,7 @@
     icon: icons.title,
     alignable: true,
     fields: [
-      { key: 'text', kind: 'textarea', label: 'Title', rows: 2, max: function () { return Maily.limits.title; } }
+      { key: 'text', kind: 'textarea', label: 'Title', rows: 2, max: function () { return Ciao.limits.title; } }
     ],
     defaults: function () {
       return { id: util.uid('blk'), type: 'title', text: 'Your headline goes here', align: 'left' };
@@ -80,7 +80,7 @@
       return {
         id: idOf(block && block.id),
         type: 'title',
-        text: clampText(block && block.text, Maily.limits.title),
+        text: clampText(block && block.text, Ciao.limits.title),
         align: alignOf(block && block.align)
       };
     },
@@ -89,7 +89,7 @@
       var html =
         '<h1 style="margin:0;font-family:' + fontOf(ctx) + ';font-size:31px;line-height:1.22;' +
         'font-weight:700;letter-spacing:-0.02em;color:' + ctx.textColor + ';">' +
-        S.plain(block.text, Maily.limits.title) + '</h1>';
+        S.plain(block.text, Ciao.limits.title) + '</h1>';
       return td(html, align, '18px 40px 6px 40px');
     }
   };
@@ -102,7 +102,7 @@
     icon: icons.subtitle,
     alignable: true,
     fields: [
-      { key: 'text', kind: 'textarea', label: 'Subtitle', rows: 2, max: function () { return Maily.limits.subtitle; } }
+      { key: 'text', kind: 'textarea', label: 'Subtitle', rows: 2, max: function () { return Ciao.limits.subtitle; } }
     ],
     defaults: function () {
       return { id: util.uid('blk'), type: 'subtitle', text: 'A short line that supports the headline', align: 'left' };
@@ -111,7 +111,7 @@
       return {
         id: idOf(block && block.id),
         type: 'subtitle',
-        text: clampText(block && block.text, Maily.limits.subtitle),
+        text: clampText(block && block.text, Ciao.limits.subtitle),
         align: alignOf(block && block.align)
       };
     },
@@ -120,7 +120,7 @@
       var html =
         '<div style="font-family:' + fontOf(ctx) + ';font-size:17px;line-height:1.5;' +
         'font-weight:400;color:' + ctx.textColor + ';opacity:0.72;">' +
-        S.plain(block.text, Maily.limits.subtitle) + '</div>';
+        S.plain(block.text, Ciao.limits.subtitle) + '</div>';
       return td(html, align, '0 40px 10px 40px');
     }
   };
@@ -133,7 +133,7 @@
     icon: icons.text,
     alignable: true,
     fields: [
-      { key: 'text', kind: 'textarea', label: 'Text', rows: 5, max: function () { return Maily.limits.text; } },
+      { key: 'text', kind: 'textarea', label: 'Text', rows: 5, max: function () { return Ciao.limits.text; } },
       { key: 'size', kind: 'range', label: 'Text size', min: 12, max: 22, step: 1, unit: 'px' },
       { key: 'rich', kind: 'toggle', label: 'Allow bold / italic / links', help: 'Sanitised: only safe inline tags survive.' },
       { key: 'muted', kind: 'toggle', label: 'Small print style' }
@@ -150,7 +150,7 @@
       return {
         id: idOf(src.id),
         type: 'text',
-        text: clampText(src.text, src.rich ? Maily.limits.richText : Maily.limits.text),
+        text: clampText(src.text, src.rich ? Ciao.limits.richText : Ciao.limits.text),
         align: alignOf(src.align),
         size: util.toInt(src.size, 15, 11, 24),
         rich: !!src.rich,
@@ -161,14 +161,14 @@
       var align = alignOf(block.align);
       var size = util.toInt(block.size, 15, 11, 24);
       var inner = block.rich
-        ? S.rich(block.text, Maily.limits.richText)
-        : S.plainMultiline(block.text, Maily.limits.text);
+        ? S.rich(block.text, Ciao.limits.richText)
+        : S.plainMultiline(block.text, Ciao.limits.text);
       if (!inner) {
         if (!previewOnly(ctx)) return '';
         inner = '<span style="opacity:0.45;">Empty text module</span>';
       }
       var html =
-        '<div class="mly-body" style="font-family:' + fontOf(ctx) + ';font-size:' + size + 'px;' +
+        '<div class="ciao-body" style="font-family:' + fontOf(ctx) + ';font-size:' + size + 'px;' +
         'line-height:1.7;color:' + ctx.textColor + ';opacity:' + (block.muted ? '0.62' : '1') + ';">' +
         inner + '</div>';
       return td(html, align, '10px 40px 10px 40px');
@@ -183,9 +183,9 @@
     icon: icons.image,
     alignable: true,
     fields: [
-      { key: 'src', kind: 'url', label: 'Image link', placeholder: 'https://…/photo.jpg', max: function () { return Maily.limits.url; } },
-      { key: 'alt', kind: 'text', label: 'Alt text', placeholder: 'Describe the image', max: function () { return Maily.limits.alt; } },
-      { key: 'href', kind: 'url', label: 'Link (optional)', placeholder: 'https://…', max: function () { return Maily.limits.url; } },
+      { key: 'src', kind: 'url', label: 'Image link', placeholder: 'https://…/photo.jpg', max: function () { return Ciao.limits.url; } },
+      { key: 'alt', kind: 'text', label: 'Alt text', placeholder: 'Describe the image', max: function () { return Ciao.limits.alt; } },
+      { key: 'href', kind: 'url', label: 'Link (optional)', placeholder: 'https://…', max: function () { return Ciao.limits.url; } },
       { key: 'widthPct', kind: 'range', label: 'Width', min: 25, max: 100, step: 5, unit: '%' },
       { key: 'radius', kind: 'range', label: 'Corner radius', min: 0, max: 28, step: 2, unit: 'px' }
     ],
@@ -201,7 +201,7 @@
         id: idOf(src.id),
         type: 'image',
         src: S.safeImageUrl(src.src),
-        alt: clampText(src.alt, Maily.limits.alt),
+        alt: clampText(src.alt, Ciao.limits.alt),
         href: S.safeUrl(src.href),
         align: alignOf(src.align),
         widthPct: util.toInt(src.widthPct, 100, 25, 100),
@@ -225,7 +225,7 @@
       var img =
         '<img src="' + esc(src) + '" alt="' + esc(block.alt) + '" ' +
         'style="display:block;width:100%;max-width:100%;height:auto;border:0;border-radius:' + radius + 'px;' +
-        'outline:none;text-decoration:none;-ms-interpolation-mode:bicubic;" class="mly-img">';
+        'outline:none;text-decoration:none;-ms-interpolation-mode:bicubic;" class="ciao-img">';
       var href = S.safeUrl(block.href);
       if (href) {
         img = '<a href="' + esc(href) + '" target="_blank" rel="noopener noreferrer" ' +
@@ -260,7 +260,7 @@
     },
     render: function (block) {
       var height = util.toInt(block.height, 32, 4, 160);
-      return '<tr><td class="mly-spacer" height="' + height + '" style="height:' + height + 'px;line-height:' +
+      return '<tr><td class="ciao-spacer" height="' + height + '" style="height:' + height + 'px;line-height:' +
         height + 'px;font-size:0;mso-line-height-rule:exactly;">&nbsp;</td></tr>';
     }
   };
@@ -292,7 +292,7 @@
       { key: 'color', kind: 'color', label: 'Divider colour' },
       {
         key: 'ornament', kind: 'text', label: 'Custom ornament', placeholder: '✦ ✦ ✦',
-        max: function () { return Maily.limits.ornament; },
+        max: function () { return Ciao.limits.ornament; },
         when: function (block) { return block.style === 'ornament'; }
       }
     ],
@@ -311,7 +311,7 @@
         thickness: util.toInt(src.thickness, 2, 1, 8),
         widthPct: util.toInt(src.widthPct, 100, 10, 100),
         color: util.isHex(src.color) ? util.color(src.color, '') : '',
-        ornament: clampText(src.ornament, Maily.limits.ornament),
+        ornament: clampText(src.ornament, Ciao.limits.ornament),
         align: alignOf(src.align)
       };
     },
@@ -321,7 +321,7 @@
       var style = util.oneOf(block.style, DIVIDER_STYLES, 'solid');
 
       if (style === 'ornament') {
-        var ornament = S.plain(block.ornament, Maily.limits.ornament).trim() || '✦ ✦ ✦';
+        var ornament = S.plain(block.ornament, Ciao.limits.ornament).trim() || '✦ ✦ ✦';
         var ornamentHtml =
           '<div style="font-family:' + fontOf(ctx) + ';font-size:15px;letter-spacing:0.45em;' +
           'color:' + color + ';line-height:1.6;">' + ornament + '</div>';
@@ -396,7 +396,7 @@
     }
   }
 
-  Maily.modules = {
+  Ciao.modules = {
     order: ORDER,
     alignments: ALIGNMENTS,
     list: function () {
