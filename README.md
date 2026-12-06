@@ -158,5 +158,7 @@ The preview's own CSP is injected at runtime by `assets/preview.js`; it is stric
 
 ## Status
 
-Published as a GitHub repository only. GitHub Pages is **not** enabled — turn it on
-yourself when you are ready to make Maily public.
+Live at **<https://maily.novaris.icu>** — GitHub Pages (branch `main`, root), with the custom
+domain in `CNAME`, Cloudflare DNS `maily` → `1ucent.github.io` (DNS-only), and HTTPS enforced.
+
+The default Pages URL `https://1ucent.github.io/maily/` redirects to the custom domain.
